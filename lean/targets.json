@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-215120-0EA7-JiaCapelGenericLieLength",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix an integer $g\\ge 2$. Do there exist constants $c_g,C_g>0$ depending only on $g$ such that, for every integer $n\\ge 2$ and for Lebesgue-almost every tuple $(X_1,\\ldots,X_g)\\in\\mathfrak{su}(n)^g$, the generator set $S=\\{X_1,\\ldots,X_g\\}$ satisfies\n\n$$c_g\\log n\\le \\operatorname{Lie}\\ell(S)\\le C_g\\log n\\;?$$",
+          "title": "Jia–Capel Conjecture 6 on the generic Lie-length of su(n)",
+          "value": "The conjecture gives the bracket length needed to span $\\mathfrak{su}(n)$ from a typical tuple of a fixed number of generators as the matrix size grows. The upper bound matches the logarithmic order forced by counting bracket words."
+        },
+        "zh": {
+          "statement": "固定整数 $g\\ge 2$。是否存在仅依赖于 $g$ 的常数 $c_g,C_g>0$，使得对每个整数 $n\\ge 2$，对于勒贝格几乎处处的元组 $(X_1,\\ldots,X_g)\\in\\mathfrak{su}(n)^g$，生成元集合 $S=\\{X_1,\\ldots,X_g\\}$ 都满足\n\n$$c_g\\log n\\le \\operatorname{Lie}\\ell(S)\\le C_g\\log n\\;?$$",
+          "title": "Jia–Capel 猜想 6：su(n) 的典型李长度",
+          "value": "该猜想刻画矩阵阶数增长时，由固定个数的典型生成元张成 $\\mathfrak{su}(n)$ 所需的括号长度。其上界达到括号词计数所给下界的对数阶。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yifan Jia",
+          "Ángela Capel"
+        ],
+        "locator": "§6.3, Conjecture 6, Eq. (15), printed and PDF p. 19. Definition 3 and Eq. (12) are in §6.1, p. 17. Lemma 4 on pp. 19–20 specifies the coordinate Lebesgue measure.",
+        "path": "README.md",
+        "prior_credit": "Jia and Capel propose the logarithmic law in Conjecture 6, explain the lower bound from Witt’s formula in §6.2, and prove in Lemma 4 that for fixed n and g almost every tuple attains the minimum Lie-length. TrureTuring proves the two-sided logarithmic law in D5.S3.Quantum.Algebra.GenericLieLength.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "revision": "0ad68a199b4683b0f8eff39c48a98a556d5e80ed",
+        "sha256": "c664bd7a662e727b7f87f256b46f37b1314d3b01f765813a450a0f0f576ad12e"
+      },
+      "state": "preparing",
+      "target_digest": "539014c2f5f6ccb98c07385f0dfd07e9d26b634b04b56f9cfe7ffbeeb1f8f841"
+    }
+  }
 }
