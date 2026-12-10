@@ -24,6 +24,30 @@
           "value": "该猜想刻画矩阵阶数增长时，由固定个数的典型生成元张成 $\\mathfrak{su}(n)$ 所需的括号长度。其上界达到括号词计数所给下界的对数阶。"
         }
       },
+      "review": {
+        "boundary_cases": "The recursion begins at positive length, the natural infimum convention gives zero on nonsaturation, and the positive log lower bound excludes failure of generation on the almost-everywhere event. Repeated tuple components preserve the cumulative span under finite image.",
+        "correspondence": {
+          "conclusion": "The result is a single positive proposition with a lower and an upper logarithmic bound, quantified almost everywhere in each dimension. The lower bound forces positive saturation length.",
+          "correspondence": "Target.lean uses the real carrier, the exact positive-layer recursion, the infimum over cumulative spans, the inverse real basis coordinate map and its volume pushforward. The target then states both inequalities with Real.log and the appropriate real casts.",
+          "definitions": "Definition 3 and Lemma 3, p. 17, identify cumulative right-nested bracket spans and the least saturation length. Figure 6 and Lemma 4 specify the traceless skew-Hermitian real matrix space.",
+          "hypotheses": "The archived interpretation fixes g≥2 independently of n≥2 and quantifies over the real linear coordinate measure on su(n)^g. Positive constants are selected before dimension and tuple quantification.",
+          "reviewer": "site-review-CwN8ENlZmAN7KCWAuCMOMmwB331QvotYHc1BJpuiJgc",
+          "scope": "The target captures Conjecture 6 in the archived fixed-g formulation for su(n). It includes the n≥2 sizes and permits measure-zero exceptional tuples, excluding unrelated worst-case and pre-saturation independence questions.",
+          "source_statement": "Conjecture 6, Eq. (15), on printed and PDF page 19 states the almost-sure logarithmic Lie-length of a random Lie-generating set of su(n). Lemma 4 fixes the generator cardinality and the parameter-space measure."
+        },
+        "dependencies": "Lemma 3, Definition 3, Eq. (12), §6.2 Witt lower bound, Conjecture 6 Eq. (15), and Lemma 4. The target definitions use Mathlib. The fixed reference proof uses GenericLieLengthFiltration and GenericLieLength.result at the recorded TrureTuring revision.",
+        "domains": "Matrix orders and generator counts are natural numbers at least two. Each tuple component is a complex square matrix in the real skew-Hermitian traceless subspace. The measures use real finite-dimensional coordinates.",
+        "evidence": {
+          "audit_sha256": "4cbe0e82ddd880eb46ef7cececd66847286547984b99c4db55f2c34f3150b9cc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "68ca8679c5359d8b4c07a0a03822b1f231357e0f235eb57c76f5e5613de61b97"
+        },
+        "nonvacuity": "The coordinate map is a continuous linear injection from a finite-dimensional real coordinate space into the matrix tuple space. Its pushforward has nonzero measure. The generic minimum in Lemma 4 and the archived fixed result support the existence of finite saturation for typical tuples.",
+        "preparer": "site-publication-0ad68a199b4683b0f8eff39c48a98a556d5e80ed",
+        "reviewer": "site-review-CwN8ENlZmAN7KCWAuCMOMmwB331QvotYHc1BJpuiJgc",
+        "source_sha256": "c664bd7a662e727b7f87f256b46f37b1314d3b01f765813a450a0f0f576ad12e",
+        "target_digest": "539014c2f5f6ccb98c07385f0dfd07e9d26b634b04b56f9cfe7ffbeeb1f8f841"
+      },
       "source": {
         "authors": [
           "Yifan Jia",
@@ -35,7 +59,7 @@
         "revision": "0ad68a199b4683b0f8eff39c48a98a556d5e80ed",
         "sha256": "c664bd7a662e727b7f87f256b46f37b1314d3b01f765813a450a0f0f576ad12e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "539014c2f5f6ccb98c07385f0dfd07e9d26b634b04b56f9cfe7ffbeeb1f8f841"
     }
   }
