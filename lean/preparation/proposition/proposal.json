@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix an integer $g\\ge 2$. Do there exist constants $c_g,C_g>0$ depending only on $g$ such that, for every integer $n\\ge 2$ and for Lebesgue-almost every tuple",
+      "id": "uniform-quantifiers",
+      "lean_fragment": "∀ g ≥ 2, ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∀ (n : ℕ), n ≥ 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The real Lie algebra $\\mathfrak{su}(n)=\\{X\\in M_n(\\mathbb{C}):X^*=-X,\\ \\operatorname{tr}X=0\\}$ uses the commutator $[X,Y]=XY-YX$.",
+      "id": "real-matrix-lie-algebra",
+      "lean_fragment": "carrier := {X | Xᴴ = -X ∧ Matrix.trace X = 0}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $U_1=\\operatorname{span}_{\\mathbb{R}}S$ and $U_{k+1}=\\operatorname{span}_{\\mathbb{R}}\\{[X,Y]:X\\in S,\\ Y\\in U_k\\}$ for $k\\ge 1$.",
+      "id": "bracket-layers",
+      "lean_fragment": "| 1 => Submodule.span ℝ (S : Set (Matrix (Fin n) (Fin n) ℂ))\n  | k + 2 => Submodule.span ℝ {Z | ∃ X ∈ S, ∃ Y ∈ jiaCapelLayer S (k + 1), Z = ⁅X, Y⁆}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lie-length is the least positive $L$ with $\\sum_{k=1}^{L}U_k=\\mathfrak{su}(n)$, with the value $0$ if no such $L$ exists.",
+      "id": "least-saturation-length",
+      "lean_fragment": "sInf {l | 1 ≤ l ∧ (⨆ k ∈ Finset.Icc 1 l, jiaCapelLayer S k) = jiaCapelSu n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Lebesgue measure is taken in real linear coordinates on $\\mathfrak{su}(n)^g$.",
+      "id": "coordinate-lebesgue-measure",
+      "lean_fragment": "Measure.map (show (Fin g → Fin (Module.finrank ℝ (jiaCapelSu n)) → ℝ) →\n    (Fin g → Fin n → Fin n → ℂ) from jiaCapelCoordinateMap g n) volume",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$c_g\\log n\\le \\operatorname{Lie}\\ell(S)\\le C_g\\log n\\;?$$",
+      "id": "two-sided-logarithmic-law",
+      "lean_fragment": "c * Real.log n ≤ (jiaCapelLieLength n (Finset.univ.image S) : ℝ) ∧\n      (jiaCapelLieLength n (Finset.univ.image S) : ℝ) ≤ C * Real.log n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0ad68a199b4683b0f8eff39c48a98a556d5e80ed",
+  "reading": {
+    "en": {
+      "contribution": "The target states the two-sided logarithmic order uniformly over n≥2 for each fixed g≥2, using the cumulative real bracket filtration and the Lebesgue measure induced by real linear coordinates. The fixed TrureTuring declaration result proves the positive proposition.",
+      "credit": "Yifan Jia and Ángela Capel, A generic quantum Wielandt’s inequality, arXiv:2301.08241v3, Conjecture 6, Eq. (15), p. 19. Definition 3 is on p. 17 and Lemma 4 on pp. 19–20. Section 6.4 acknowledges the earlier related pair conjecture by S. Lloyd and R. Maity (2019), referenced as [34]. TrureTuring supplies the formal solution at revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+      "motivation": "The conjecture asks how many generator letters in nested commutators suffice to span the real Lie algebra of traceless skew-Hermitian matrices for generic tuples as matrix order grows. This is relevant to the Lie-algebraic analogue of the generic quantum Wielandt inequality.",
+      "statement": "Fix an integer $g\\ge 2$. Do there exist constants $c_g,C_g>0$ depending only on $g$ such that, for every integer $n\\ge 2$ and for Lebesgue-almost every tuple $(X_1,\\ldots,X_g)\\in\\mathfrak{su}(n)^g$, the generator set $S=\\{X_1,\\ldots,X_g\\}$ satisfies\n\n$$c_g\\log n\\le \\operatorname{Lie}\\ell(S)\\le C_g\\log n\\;?$$",
+      "title": "Jia–Capel Conjecture 6 on the generic Lie-length of su(n)"
+    },
+    "zh": {
+      "contribution": "目标用累积的实线性括号分层和实坐标勒贝格测度刻画李长度。对每个固定的生成元个数先选取正实常数，随后对每个至少为二的矩阵阶数给出几乎处处成立的双边对数界。固定 TrureTuring 声明 result 证明该正向命题。",
+      "credit": "Yifan Jia 与 Ángela Capel，A generic quantum Wielandt’s inequality，arXiv:2301.08241v3，第 19 页猜想 6 和式 (15)，第 17 页定义 3 及第 19–20 页引理 4。第 6.4 节还引用 Lloyd 与 Maity 于 2019 年提出的相关典型生成元对猜想（参考文献 [34]）。形式化解答归于 TrureTuring 的固定提交 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5。",
+      "motivation": "该猜想询问固定个数的典型生成元在矩阵阶数增长时，需要多少个生成元字母的嵌套李括号才能张成无迹斜 Hermitian 矩阵的实李代数。这对应典型量子 Wielandt 不等式在李代数中的类似问题。",
+      "statement": "固定整数 $g\\ge 2$。是否存在仅依赖于 $g$ 的常数 $c_g,C_g>0$，使得对每个整数 $n\\ge 2$，对于勒贝格几乎处处的元组 $(X_1,\\ldots,X_g)\\in\\mathfrak{su}(n)^g$，生成元集合 $S=\\{X_1,\\ldots,X_g\\}$ 都满足\n\n$$c_g\\log n\\le \\operatorname{Lie}\\ell(S)\\le C_g\\log n\\;?$$",
+      "title": "Jia–Capel 猜想 6：su(n) 的典型李长度"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-215120-0EA7-JiaCapelGenericLieLength",
+  "review_scope": {
+    "boundary_cases": "The recursion begins at positive length, the natural infimum convention gives zero on nonsaturation, and the positive log lower bound excludes failure of generation on the almost-everywhere event. Repeated tuple components preserve the cumulative span under finite image.",
+    "correspondence": {
+      "conclusion": "The result is a single positive proposition with a lower and an upper logarithmic bound, quantified almost everywhere in each dimension. The lower bound forces positive saturation length.",
+      "correspondence": "Target.lean uses the real carrier, the exact positive-layer recursion, the infimum over cumulative spans, the inverse real basis coordinate map and its volume pushforward. The target then states both inequalities with Real.log and the appropriate real casts.",
+      "definitions": "Definition 3 and Lemma 3, p. 17, identify cumulative right-nested bracket spans and the least saturation length. Figure 6 and Lemma 4 specify the traceless skew-Hermitian real matrix space.",
+      "hypotheses": "The archived interpretation fixes g≥2 independently of n≥2 and quantifies over the real linear coordinate measure on su(n)^g. Positive constants are selected before dimension and tuple quantification.",
+      "reviewer": "site-review-CwN8ENlZmAN7KCWAuCMOMmwB331QvotYHc1BJpuiJgc",
+      "scope": "The target captures Conjecture 6 in the archived fixed-g formulation for su(n). It includes the n≥2 sizes and permits measure-zero exceptional tuples, excluding unrelated worst-case and pre-saturation independence questions.",
+      "source_statement": "Conjecture 6, Eq. (15), on printed and PDF page 19 states the almost-sure logarithmic Lie-length of a random Lie-generating set of su(n). Lemma 4 fixes the generator cardinality and the parameter-space measure."
+    },
+    "dependencies": "Lemma 3, Definition 3, Eq. (12), §6.2 Witt lower bound, Conjecture 6 Eq. (15), and Lemma 4. The target definitions use Mathlib. The fixed reference proof uses GenericLieLengthFiltration and GenericLieLength.result at the recorded TrureTuring revision.",
+    "domains": "Matrix orders and generator counts are natural numbers at least two. Each tuple component is a complex square matrix in the real skew-Hermitian traceless subspace. The measures use real finite-dimensional coordinates.",
+    "nonvacuity": "The coordinate map is a continuous linear injection from a finite-dimensional real coordinate space into the matrix tuple space. Its pushforward has nonzero measure. The generic minimum in Lemma 4 and the archived fixed result support the existence of finite saturation for typical tuples.",
+    "preparer": "site-publication-0ad68a199b4683b0f8eff39c48a98a556d5e80ed",
+    "reviewer": "site-review-CwN8ENlZmAN7KCWAuCMOMmwB331QvotYHc1BJpuiJgc",
+    "source_sha256": "c664bd7a662e727b7f87f256b46f37b1314d3b01f765813a450a0f0f576ad12e",
+    "target_digest": "539014c2f5f6ccb98c07385f0dfd07e9d26b634b04b56f9cfe7ffbeeb1f8f841"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yifan Jia",
+      "Ángela Capel"
+    ],
+    "locator": "§6.3, Conjecture 6, Eq. (15), printed and PDF p. 19. Definition 3 and Eq. (12) are in §6.1, p. 17. Lemma 4 on pp. 19–20 specifies the coordinate Lebesgue measure.",
+    "path": "README.md",
+    "prior_credit": "Jia and Capel propose the logarithmic law in Conjecture 6, explain the lower bound from Witt’s formula in §6.2, and prove in Lemma 4 that for fixed n and g almost every tuple attains the minimum Lie-length. TrureTuring proves the two-sided logarithmic law in D5.S3.Quantum.Algebra.GenericLieLength.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+    "revision": "0ad68a199b4683b0f8eff39c48a98a556d5e80ed",
+    "sha256": "c664bd7a662e727b7f87f256b46f37b1314d3b01f765813a450a0f0f576ad12e"
+  },
+  "source_digest": "c664bd7a662e727b7f87f256b46f37b1314d3b01f765813a450a0f0f576ad12e",
+  "sources": {
+    "README.md": {
+      "sha256": "c664bd7a662e727b7f87f256b46f37b1314d3b01f765813a450a0f0f576ad12e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Lie.Classical\nimport Mathlib.LinearAlgebra.Complex.FiniteDimensional\nimport Mathlib.MeasureTheory.Measure.Lebesgue.Basic\nimport Mathlib.MeasureTheory.Constructions.BorelSpace.Complex\nimport Mathlib.Analysis.SpecialFunctions.Log.Base\n\nopen Matrix MeasureTheory\n\n/-- The real subspace of traceless skew-Hermitian matrices. -/\nnoncomputable def jiaCapelSu (n : ℕ) : Submodule ℝ (Matrix (Fin n) (Fin n) ℂ) where\n  carrier := {X | Xᴴ = -X ∧ Matrix.trace X = 0}\n  zero_mem' := by simp\n  add_mem' := by\n    intro X Y hX hY\n    constructor\n    · simp [hX.1, hY.1, add_comm]\n    · simp [hX.2, hY.2]\n  smul_mem' := by\n    intro r X hX\n    constructor\n    · simp [Matrix.conjTranspose_smul, hX.1]\n    · simp [hX.2]\n\n/-- The real span of right-nested commutators with exactly the given number of letters. -/\nnoncomputable def jiaCapelLayer {n : ℕ} (S : Finset (Matrix (Fin n) (Fin n) ℂ)) :\n    ℕ → Submodule ℝ (Matrix (Fin n) (Fin n) ℂ)\n  | 0 => ⊥\n  | 1 => Submodule.span ℝ (S : Set (Matrix (Fin n) (Fin n) ℂ))\n  | k + 2 => Submodule.span ℝ {Z | ∃ X ∈ S, ∃ Y ∈ jiaCapelLayer S (k + 1), Z = ⁅X, Y⁆}\n\n/-- The least positive length at which the cumulative layers span `jiaCapelSu n`. -/\nnoncomputable def jiaCapelLieLength (n : ℕ) (S : Finset (Matrix (Fin n) (Fin n) ℂ)) : ℕ :=\n  sInf {l | 1 ≤ l ∧ (⨆ k ∈ Finset.Icc 1 l, jiaCapelLayer S k) = jiaCapelSu n}\n\n/-- Convert real basis coordinates into a tuple of matrices in `jiaCapelSu n`. -/\nnoncomputable def jiaCapelCoordinateMap (g n : ℕ)\n    (x : Fin g → Fin (Module.finrank ℝ (jiaCapelSu n)) → ℝ) :\n    Fin g → Matrix (Fin n) (Fin n) ℂ :=\n  fun j => (((Module.finBasis ℝ (jiaCapelSu n))).equivFun.symm (x j)).val\n\n/-- Coordinate Lebesgue measure on tuples in `jiaCapelSu n`. -/\nnoncomputable def jiaCapelTupleMeasure (g n : ℕ) : Measure (Fin g → Fin n → Fin n → ℂ) :=\n  Measure.map (show (Fin g → Fin (Module.finrank ℝ (jiaCapelSu n)) → ℝ) →\n    (Fin g → Fin n → Fin n → ℂ) from jiaCapelCoordinateMap g n) volume\n\n/-- Jia and Capel, Conjecture 6 in arXiv:2301.08241v3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ g ≥ 2, ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∀ (n : ℕ), n ≥ 2 →\n    ∀ᵐ (S : Fin g → Fin n → Fin n → ℂ) ∂(jiaCapelTupleMeasure g n),\n      c * Real.log n ≤ (jiaCapelLieLength n (Finset.univ.image S) : ℝ) ∧\n      (jiaCapelLieLength n (Finset.univ.image S) : ℝ) ≤ C * Real.log n\n",
+    "state": "preparing",
+    "target_digest": "539014c2f5f6ccb98c07385f0dfd07e9d26b634b04b56f9cfe7ffbeeb1f8f841"
+  },
+  "target_id": "proposition"
+}
