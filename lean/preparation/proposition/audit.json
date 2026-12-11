@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero and one generator counts and matrix sizes zero and one are outside the stated domain. A positive log lower bound is meaningful starting at n=2.",
+      "clause": "uniform-quantifiers",
+      "conclusion": "The fixed constants provide both estimates uniformly in the matrix order in each dimension, up to its own null exceptional set.",
+      "definitions": "The two constants express the fixed-generator-count Theta law of Eq. (15). The dimension parameter n is the matrix order, not the real vector space dimension n²−1.",
+      "dependencies": "Conjecture 6 states the asymptotic law, Lemma 4 uses the fixed cardinality g, and the archived formulation makes these quantifiers explicit. Finitely many smaller dimensions may be absorbed into positive constants using the generic finite minimum.",
+      "hypotheses": "The generator count is fixed independently of n, as in Lemma 4 and the archive statement echo. The nontrivial sizes and generator counts are both at least two.",
+      "nonvacuity": "For g,n at least two the coordinate parameter space contains all g-tuples in the real subspace, including an open ball of positive coordinate measure.",
+      "quantifiers": "For every natural generator count g at least two, the two positive real constants are chosen before every matrix size n at least two and before almost-everywhere quantification over the tuple.",
+      "scope_and_credit": "The quantifier convention follows Jia and Capel, arXiv:2301.08241v3, §6.3, Conjecture 6 and Lemma 4. Section 6.4 also credits the related earlier random-pair conjecture of Lloyd and Maity (2019).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n=2 the real subspace has dimension three. The zero matrix satisfies both carrier equations and the commutator preserves them.",
+      "clause": "real-matrix-lie-algebra",
+      "conclusion": "The subspace defining the ambient Lie algebra is the target of cumulative bracket spanning and the domain of the tuple coordinate map.",
+      "definitions": "The carrier is the real submodule of complex n×n matrices satisfying conjugate transpose Xᴴ = −X and zero matrix trace. The usual matrix Lie bracket is the commutator XY−YX.",
+      "dependencies": "The carrier definition, real submodule structure, and Mathlib matrix conjugate transpose, trace and commutator give the exact standard realization.",
+      "hypotheses": "Scalar coefficients of linear combinations are real, consistent with the real Lie algebra and basis used in Lemma 4 on page 19.",
+      "nonvacuity": "The real basis exhibited in Lemma 4 has n²−1 elements, so the submodule and associated coordinates have the claimed positive dimension for n≥2.",
+      "quantifiers": "For each matrix order n the carrier is defined by both constraints on each individual complex square matrix. Every component of a measured tuple lies in this carrier almost everywhere.",
+      "scope_and_credit": "Jia and Capel study su(n) in §6.2, Figure 6 and Lemma 4. The other classical matrix Lie algebras mentioned in §6.3 are separate settings.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The auxiliary zeroth layer is the bottom submodule. The recursive branch starts at layer two and therefore never incorrectly applies a successor rule to layer zero.",
+      "clause": "bracket-layers",
+      "conclusion": "This layer recursion represents right-nested brackets of exactly the given number of generator letters, with all bracketings covered by the Jacobi identity in Lemma 3.",
+      "definitions": "The first layer is the real span of S. The recursive exact-length layer is the real span of commutators whose left operand is a generator and right operand belongs to the preceding layer.",
+      "dependencies": "Lemma 3 and Definition 3, page 17, use bilinearity, skew-symmetry and Jacobi. The finite image of the tuple handles any duplicate generator without changing its span.",
+      "hypotheses": "Every generator comes from the skew-Hermitian traceless matrix subspace under the tuple measure. Lie closure under the commutator keeps each positive layer there.",
+      "nonvacuity": "The first layer already contains every element of the finite generator set. Nonzero coordinate tuples make this layer nonzero, and higher layers allow new bracket directions.",
+      "quantifiers": "For every positive layer index k and every generator set S, the next layer is the span of brackets with one generator and one element of the previous layer.",
+      "scope_and_credit": "The recursion reproduces Jia and Capel’s Definition 3 and Eq. (12). It describes the Lie filtration rather than associative matrix words.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty candidate set has natural infimum zero by convention. A nongenerating tuple consequently cannot satisfy the positive lower bound when n≥2.",
+      "clause": "least-saturation-length",
+      "conclusion": "The target measures the first positive cutoff at which all brackets of length at most that cutoff span su(n), exactly the length in Eq. (12) when generated.",
+      "definitions": "The supremum of the real submodules indexed by Finset.Icc 1 l is their algebraic sum. On natural numbers the infimum of a nonempty set of candidates is its least element.",
+      "dependencies": "The equivalence of cumulative bracket span and the nested filtration is supplied by Lemma 3. Natural-number infimum and submodule supremum implement Definition 3.",
+      "hypotheses": "Definition 3 is originally for a Lie-generating system of a finite-dimensional Lie algebra. Under the coordinate measure the positive lower estimate entails positive saturation length almost everywhere.",
+      "nonvacuity": "The authors’ Lemma 4 works with a finite attained minimum over Lie-generating tuples. Positive lengths include the case when the first layer already spans the space.",
+      "quantifiers": "For each n and generator set, the infimum ranges over all natural l satisfying l≥1 and equality of the cumulative positive layers with the carrier.",
+      "scope_and_credit": "Definition 3 and Eq. (12) belong to Jia and Capel. Zero for nonsaturation is the explicit totalization from the archived Lean formulation and is excluded on the successful almost-everywhere event.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Volume need not be normalized to a probability. Every change of real linear basis preserves null sets, and probability laws absolutely continuous with respect to this volume preserve the asserted almost-everywhere bounds.",
+      "clause": "coordinate-lebesgue-measure",
+      "conclusion": "The almost-sure statement of Eq. (15) becomes a Lebesgue-almost-everywhere statement on su(n)^g in each fixed dimension.",
+      "definitions": "The map uses the inverse coordinate isomorphism of a finite real basis, then the subtype inclusion into complex matrices. Its pushforward of product coordinate Lebesgue volume gives the intended measure.",
+      "dependencies": "Pages 19–20 of Lemma 4 explicitly give the real basis and the zero-set measure argument. Module.finBasis and its inverse coordinate map provide the linear coordinates in Lean.",
+      "hypotheses": "Lemma 4 identifies su(n) with a real vector space of dimension n²−1, and the determinant proof uses Lebesgue-null sets in g(n²−1) real variables.",
+      "nonvacuity": "The finite-dimensional coordinate space has boxes of nonzero Lebesgue volume. Its linear injection in the tuple space is continuous and measurable, so the pushforward does not collapse to the zero measure.",
+      "quantifiers": "After fixing g and n, almost-everywhere quantification ranges over a tuple with g components, each obtained from real coordinates in the corresponding submodule.",
+      "scope_and_credit": "Jia and Capel establish genericity of the minimum length for fixed n and g in Lemma 4. The target quantifies the logarithmic order across n, which the original paper leaves open.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=2 the right and left bounds remain meaningful. Exceptional null sets are allowed separately for each n. A nongenerating tuple has zero length under the stated convention.",
+      "clause": "two-sided-logarithmic-law",
+      "conclusion": "The conjunction gives a lower and upper logarithmic estimate in the stated directions. Together these express the Theta(log n) law and guarantee positive saturation almost everywhere.",
+      "definitions": "The inequalities compare real casts of the natural saturation length with c and C times Real.log of the real cast of the matrix order. Natural logarithm is an equivalent fixed-base convention for asymptotic order.",
+      "dependencies": "Section 6.2 cites Witt’s formula for the logarithmic lower order, while §6.3 leaves the analytic logarithmic upper bound open. Lemma 4 supplies genericity but no uniform logarithmic estimate.",
+      "hypotheses": "Both constants are strictly positive and log n is positive on n≥2. The packet of hypotheses and the tuple domain match the fixed-g archived form of Eq. (15).",
+      "nonvacuity": "The lower estimate c log n>0 rules out empty-saturation cases in the almost-everywhere event. The full coordinate measure is nonzero, so the claim requires generic logarithmic generation.",
+      "quantifiers": "The same constants c and C from the outer existential quantifier appear in both inequalities for almost every g-tuple at each n≥2.",
+      "scope_and_credit": "Eq. (15) is Conjecture 6 of Jia and Capel, page 19. They cite the earlier related Lloyd–Maity conjecture for pairs in §6.4. The fixed TrureTuring result establishes this positive proposition; generic free-Lie independence and exact constants are distinct questions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "68ca8679c5359d8b4c07a0a03822b1f231357e0f235eb57c76f5e5613de61b97",
+  "repository": "lean4human/L4H-20261209-215120-0EA7-JiaCapelGenericLieLength",
+  "reviewer_operation": "site-review-CwN8ENlZmAN7KCWAuCMOMmwB331QvotYHc1BJpuiJgc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete frozen original statement and definitions are covered by six source-anchored clauses. The quantifier order and nontrivial parameter ranges, real algebra and bracket, positive-length layers, least cumulative saturation, real coordinate measure, and the two directions of the logarithmic law agree with Definition 3, Lemmas 3 and 4 and Conjecture 6 in arXiv:2301.08241v3. The frozen README explicitly records the archived zero-length convention on nonsaturation, which the positive lower bound excludes almost everywhere. The two decoded language versions have the same mathematical content and their 35 statement and assumption formulas agree with the recorded KaTeX 0.19.1 extraction without warnings. The Target.lean bytes agree with the submitted Lean input and the fixed claim has the same definitions and quantifier structure.",
+  "source_digest": "c664bd7a662e727b7f87f256b46f37b1314d3b01f765813a450a0f0f576ad12e",
+  "target_id": "proposition"
+}
